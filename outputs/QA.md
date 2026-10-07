@@ -89,3 +89,15 @@ ETHSKILLS ship 建议的独立 reviewer 检查了计算、哈希、接口和合�
 | 功能回归 | 五段流程、证据绑定、三种判决、导出、AI 面板、/setup 均正常；无障碍与诚实标注文案未变 |
 | 截图 | outputs/ui-v2-home.png、outputs/ui-v2-verdict.png |
 | 新增 | src/components/fx.tsx（DecodeText/CountUp/Spotlight/Reveal/Aurora）；globals.css 全面重写；支持 prefers-reduced-motion |
+
+## 2026-10-07 深夜：UI v3 高互动改版
+
+v2 已完整保留在分支 `ui-v2-backup`（提交 98acbc7），v3 在其上叠加、未删除任何 v2 资产（fx.tsx 与旧 CSS 类全部保留）。
+
+| 新增 | 说明 |
+| --- | --- |
+| src/components/fx3.tsx | ParticleField 交互粒子星座（鼠标排斥+连线）、CursorLens 光标伴随环、Magnet 磁性按钮、CourtStamp 法庭盖章（冲击波+墨点飞溅+屏幕震动） |
+| src/components/FlowGraph.tsx | 交互式资金流画布：转账边为贝塞尔曲线（流入薄荷/流出金色、宽度按金额），USDC 粒子沿曲线流动带拖尾，悬停显示金额提示、点击直达原始日志，+/-/⌖ 缩放，DPR 自适应，reduced-motion 静态降级 |
+| globals.css v3 层 | 盖章/冲击波/飞溅/震动 keyframes、tooltip、光标环、磁性按钮；cos/sin CSS 函数用于粒子散射 |
+
+验收：typecheck/lint/18项测试/API smoke 通过；浏览器实测悬停提示（OUTFLOW → 24,000,000 USDC）、粒子流动、盖章动画、粒子背景均工作。截图 outputs/ui-v3-flowgraph.png、outputs/ui-v3-verdict-stamp.png。构建期修复 react-hooks/purity（渲染期随机数改为确定性散布）与 ref 渲染期写入两处 lint 错误。

@@ -60,3 +60,7 @@ Update this file whenever external code, datasets, APIs, visual assets, or exist
 ## 2026-10-07 晚：UI/UX 深度改版
 
 用户要求参考 reactbits.dev 等风格深度优化视觉。零新依赖：新增 src/components/fx.tsx 自研动效组件（DecodeText 文字解码、CountUp 数字滚动、Spotlight 鼠标聚光卡片、Reveal 模糊入场、Aurora 极光背景），globals.css 全面重写为设计令牌体系（渐变标题、发光按钮、呼吸光、扫描线、时间线动画、自定义滚动条、prefers-reduced-motion 支持）。所有产品文案、诚实标注、证据引用格式保持不变；typecheck/lint/build/18项测试/API smoke 与浏览器五段流程全部复验通过。截图 outputs/ui-v2-home.png、ui-v2-verdict.png。
+
+## 2026-10-07 深夜：UI v3 高互动层
+
+用户要求更具冲击力的互动 UI。v2 完整保留于分支 ui-v2-backup。v3 新增 fx3.tsx（ParticleField/CursorLens/Magnet/CourtStamp，零依赖 Canvas2D）与 FlowGraph.tsx（资金流画布：贝塞尔边、双色粒子流动、悬停金额提示、点击直达证据、缩放）。判决页新增法庭盖章动画（冲击波、墨点飞溅、屏幕震动）。诚实标注与证据格式不变。18项测试与API smoke通过。
