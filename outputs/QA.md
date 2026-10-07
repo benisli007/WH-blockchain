@@ -101,3 +101,16 @@ v2 已完整保留在分支 `ui-v2-backup`（提交 98acbc7），v3 在其上叠
 | globals.css v3 层 | 盖章/冲击波/飞溅/震动 keyframes、tooltip、光标环、磁性按钮；cos/sin CSS 函数用于粒子散射 |
 
 验收：typecheck/lint/18项测试/API smoke 通过；浏览器实测悬停提示（OUTFLOW → 24,000,000 USDC）、粒子流动、盖章动画、粒子背景均工作。截图 outputs/ui-v3-flowgraph.png、outputs/ui-v3-verdict-stamp.png。构建期修复 react-hooks/purity（渲染期随机数改为确定性散布）与 ref 渲染期写入两处 lint 错误。
+
+## 2026-10-08 凌晨：UI v3.5 全站补完
+
+| 新增/修复 | 说明 |
+| --- | --- |
+| 全站统一 Chrome | SiteHeader/SiteFooter 组件：所有页面（首页/方法论/配置/404）共享品牌页头与 meridian 风页脚（印章 SVG、衬线字标、点分隔导航、左侧划入下划线） |
+| 案件管理 | 新增 DELETE /api/cases/:id（origin 校验）+ 侧栏悬停删除按钮；删除当前案件自动回到首页 |
+| 深链接分享 | 案件打开后 URL 自动带 ?case=<id>，可直接分享/收藏；判决页新增 COPY CASE LINK；无效 case 参数回到首页并提示 |
+| live 示例填充 | Ethereum transaction 模式新增一键填入已验收主网样本（1.36M USDC 流出） |
+| 404 页 | not-found.tsx：渐变标题 + 回法庭按钮 |
+| 元数据 | layout 增加 OpenGraph 标签 |
+
+验收：typecheck/lint/18项测试/API smoke 通过；/methodology、/setup、未知路径(404)、深链接重开、删除接口均实测。截图 outputs/。

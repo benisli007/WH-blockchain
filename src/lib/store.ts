@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile, rename } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { CaseRecord, Verdict } from "./domain";
@@ -17,6 +17,7 @@ export const saveEnrichment = (caseId: string, enrichment: unknown) => save("enr
 export const saveAttestation = (verdictId: string, attestation: unknown) => save("attestations", randomUUID(), { verdictId, attestation });
 export async function getVerdict(id: string): Promise<Verdict> { return JSON.parse(await readFile(path.join(root(), "verdicts", `${safeId(id)}.json`), "utf8")); }
 export async function getCase(id: string): Promise<CaseRecord> { return JSON.parse(await readFile(path.join(root(), "cases", `${safeId(id)}.json`), "utf8")); }
+export async function deleteCase(id: string): Promise<void> { await unlink(path.join(root(), "cases", `${safeId(id)}.json`)); }
 export async function listCases() {
   const directory = path.join(root(), "cases"); await mkdir(directory, { recursive: true });
   const files = (await readdir(directory)).filter((name) => /^[0-9a-f-]{36}\.json$/i.test(name));
