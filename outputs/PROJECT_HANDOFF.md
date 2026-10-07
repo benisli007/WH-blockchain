@@ -119,11 +119,13 @@ npm run dev -- --port 3001 --hostname 127.0.0.1   # 或 npm run build && npm run
 - **测试矩阵**：18 项 TS 测试 + 1 项内存 EVM 测试 + API smoke（含真实 RPC 重新抓取）全部通过；typecheck/lint/build 通过；生产依赖 0 漏洞。
 - **本轮新修复（2026-10-07 下午）**：Next 16 的 route handler 中 `request.url` 恒为绑定主机名，导致浏览器经 `127.0.0.1:3001` 访问时**所有写接口被 origin 校验误拒**（"Cross-origin writes are not allowed."）。已改为标准 Origin↔Host 头比对（`src/lib/http.ts`），新增 `tests/http.test.ts`，并重启服务在浏览器全流程复验通过。**若浏览器点按钮出现跨域报错，先确认服务是用当前构建重启的。**
 
+- **真实模型分析（2026-10-07 完成）**：用户配置 DeepSeek key 后，`deepseek-flash` 真实调用在 API 层与浏览器 UI 层验收通过——结构化输出通过 strict schema 与引用存在性校验，假设只描述模式并列出缺失证据，未宣告判决。模型输出始终标记 `unverified-model-output`，不参与确定性判决。
+
 ### 已实现但缺外部凭据，尚未真实验收 ⏸
 
 | 事项 | 卡点（需要用户提供） |
 | --- | --- |
-| 真实模型（DeepSeek）结构化分析端到端 | 在 `.env.local` 填写 `DEEPSEEK_API_KEY`（模型名已备好 deepseek-flash；也可换成账户可用模型）。填好后重启服务，在案件 Evidence Graph 右侧 "Optional AI hypotheses" 点击触发，验收 refusal/截断/伪造引用路径 |
+| ~~真实模型（DeepSeek）结构化分析端到端~~ | ✅ **已完成（2026-10-07）**：用户配置了 DEEPSEEK_API_KEY，`deepseek-flash` 经官方 API 确认有效；真实调用在 API 层与浏览器 UI 层验收通过（结构化输出、真实证据引用、明确缺失证据声明、unverified 标注）。截图 outputs/real-ai-analysis-2026-10-07.png |
 | BOT 测试网部署 CaseReceipt | 用户控制的浏览器钱包 + 测试网 BOT 余额 + 用户明确授权签名。部署脚本 `npm run deploy:bot` 已有授权保护，**未执行过** |
 | BOT 主网 Gas 申请与主网部署 | 按主办方流程：先完成可运行 Demo + BOT 测试网验收，再由用户申请 1 BOT 主网 Gas（发放的是 Gas 代币不是钱包）；主网交易须用户明确授权。每项目仅可申请一次 |
 | ERC-8004 身份注册与 feedback 上链 | 用户选择注册网络（需先向主办方确认是否要求与 BOT 同链）、钱包签名；`npm run register:agent` 默认只生成待签名 calldata 不广播 |
@@ -137,7 +139,7 @@ npm run dev -- --port 3001 --hostname 127.0.0.1   # 或 npm run build && npm run
 
 ### 不可宣称清单（对用户/评委诚实）
 
-在对应证据产生之前，**不得**声称：模型已真实调用、ERC-8004 已注册、BOT 已部署、主网浏览器链接存在、历史定价=成交价（它是区块末预言机观测）、净流量=利润、flash-loan 因果已证明（目前恒为 insufficient，这是设计而非缺陷）。
+在对应证据产生之前，**不得**声称：ERC-8004 已注册、BOT 已部署、主网浏览器链接存在、历史定价=成交价（它是区块末预言机观测）、净流量=利润、flash-loan 因果已证明（目前恒为 insufficient，这是设计而非缺陷）。DeepSeek 真实调用已于 2026-10-07 验收，可以宣称；但其输出永远是 unverified，不构成判决。
 
 ---
 

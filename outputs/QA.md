@@ -66,3 +66,15 @@ ETHSKILLS ship 建议的独立 reviewer 检查了计算、哈希、接口和合�
 | 截图 | outputs/final-verdict-2026-10-07.png |
 
 旧服务进程占用 3001 端口导致的旧版行为差异已通过停止该进程并重启当前构建解决。此修复为本地代码修复，未改变证据/承诺格式。
+
+## 2026-10-07 傍晚：真实 DeepSeek 模型验收（用户配置 key 后）
+
+| 检查 | 结果 |
+| --- | --- |
+| DEEPSEEK_API_KEY 写入 .env.local（不提交） | 完成；`deepseek-flash` 经官方 API 确认为有效模型名 |
+| 真实模型调用（API 层） | 通过：POST /api/cases/:id/analysis HTTP 200，约5秒；返回结构化 summary/observations/hypotheses/uncertainty，status=unverified-model-output |
+| 引用与 schema 校验（真实输出） | 通过：Zod strict schema 通过；observations 与 hypotheses 引用的 evidenceIds（log-0~3）全部真实存在 |
+| 输出行为边界 | 通过：假设仅描述"borrow-and-repay/闪电贷样"模式并明确列出缺失证据（trace、协议 ABI、放贷方识别），未宣告判决、未编造协议身份或价格 |
+| 真实模型调用（浏览器 UI 层） | 通过：Evidence Graph 右栏展开 Optional AI hypotheses → GENERATE AI ANALYSIS → 页面渲染完整分析；截图 outputs/real-ai-analysis-2026-10-07.png |
+
+至此 Phase 3 的真实模型调用项完成。模型输出仍标记 unverified，不参与确定性判决。

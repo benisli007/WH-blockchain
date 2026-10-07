@@ -52,3 +52,7 @@ Update this file whenever external code, datasets, APIs, visual assets, or exist
 ## 2026-10-07 下午：origin 修复与最终复验
 
 浏览器经 127.0.0.1:3001 访问时发现所有写接口被误拒：Next 16 route handler 的 request.url 恒为绑定主机名（localhost），与浏览器 Origin 不一致。checkOrigin 改为标准 Origin↔Host 头比对并保留原逻辑回退（src/lib/http.ts），新增 tests/http.test.ts，共18项TS测试。停止了占用3001的遗留旧服务进程后，用当前生产构建在浏览器复验五段流程（demo案件→调查→证据图谱→挑战→VERIFIED判决）与/setup页，截图 outputs/final-verdict-2026-10-07.png。完整交接文档整理为 outputs/PROJECT_HANDOFF.md。本轮只改本地校验逻辑，未改变证据/承诺格式，没有外部发布或链上操作。
+
+## 2026-10-07 傍晚：真实 DeepSeek 调用验收
+
+用户提供了 DeepSeek API key，已写入本地 .env.local（未提交）。经官方 api.deepseek.com 实测，DEEPSEEK_MODEL=deepseek-flash 为有效模型名。真实调用在 API 层与浏览器 UI 层均验收通过：结构化输出通过 strict schema 与引用存在性校验，假设只作模式描述并列出缺失证据，未越权下判决。模型分析仍为 unverified-model-output。首次真实外部模型推理发生，产生少量 API 费用（用户知情，页面有提示）。

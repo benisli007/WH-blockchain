@@ -27,14 +27,14 @@ One desktop web workflow: Start Case → actual tool investigation → evidence 
 
 ## Phase 3: tool workers and optional AI — implemented, external model acceptance pending
 
-Latest owner choice: DeepSeek. AI_PROVIDER=deepseek selected locally; API key pending. Adapter uses official Chat Completions JSON mode plus local strict schema/citation checks. 16 TypeScript tests pass; no real provider inference yet.
+Latest owner choice: DeepSeek. AI_PROVIDER=deepseek selected locally; API key configured and verified on 2026-10-07 (model deepseek-flash confirmed as a valid official model name). Adapter uses official Chat Completions JSON mode plus local strict schema/citation checks. 18 TypeScript tests pass; real provider inference accepted end-to-end (API + browser UI).
 
 - [x] Named Chain, Flow, Contract, Price, Claim workers with real events
 - [x] Known-answer flow probe
 - [x] Explicit missing protocol/price evidence state
 - [x] Optional OpenAI Responses structured analysis, refusal/incomplete handling, bounded evidence input and citation validation
 - [x] Model output kept separate from deterministic verdicts
-- [ ] Real model call and provider-specific end-to-end acceptance (key/model unavailable)
+- [x] Real model call and provider-specific end-to-end acceptance (DeepSeek key configured 2026-10-07; structured output with valid citations verified via API and browser panel)
 - [x] Historical Chainlink USDC/USD block-hash reads, freshness checks and independent ABI-word reproduction
 - [x] Geth callTracer adapter, bounded call tree, reverted-ancestor propagation, independent reproduction and raw export
 - [x] Actual live sample: oracle 0.99990411 USD, 156 call frames; outputs/historical-enrichment.json
