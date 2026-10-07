@@ -1,0 +1,23 @@
+// Deliberately not invoked automatically. User authorization and gas funding are required.
+import { createPublicClient, createWalletClient, http } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { compile } from "./compile-contract.mjs";
+import { mkdir, writeFile } from "node:fs/promises";
+const { DEPLOY_PRIVATE_KEY, BOT_RPC_URL } = process.env;
+if (process.env.CONFIRM_MAINNET_DEPLOY !== "I_AUTHORIZE_BOT_MAINNET" || !DEPLOY_PRIVATE_KEY || !BOT_RPC_URL) throw new Error("Set explicit deployment authorization, RPC and a funded key in the shell environment. Never commit the key.");
+const publicClient = createPublicClient({ transport: http(BOT_RPC_URL) });
+if (await publicClient.getChainId() !== 677) throw new Error("Expected BOT mainnet chain 677.");
+const account = privateKeyToAccount(DEPLOY_PRIVATE_KEY);
+const wallet = createWalletClient({ account, transport: http(BOT_RPC_URL) });
+const artifact = compile();
+const hash = await wallet.deployContract({ abi: artifact.abi, bytecode: `0x${artifact.evm.bytecode.object}`, chain: null });
+console.log(JSON.stringify({ status: "submitted-not-confirmed", chainId: 677, transactionHash: hash }));
+const receipt = await publicClient.waitForTransactionReceipt({ hash });
+if (receipt.status !== "success") throw new Error("Deployment reverted.");
+if (!receipt.contractAddress) throw new Error("No contract address returned.");
+const code = await publicClient.getCode({ address: receipt.contractAddress });
+if (code?.toLowerCase() !== `0x${artifact.evm.deployedBytecode.object}`.toLowerCase()) throw new Error("Deployed runtime bytecode differs from the compiled contract.");
+const block = await publicClient.getBlock({ blockNumber: receipt.blockNumber });
+if (block.hash !== receipt.blockHash) throw new Error("Deployment block is no longer canonical.");
+const record = { status: "confirmed", chainId: 677, transactionHash: hash, contractAddress: receipt.contractAddress, deployer: account.address, blockNumber: receipt.blockNumber.toString(), blockHash: receipt.blockHash, runtimeBytecodeMatched: true, explorerTransaction: `https://scan.botchain.ai/tx/${hash}`, explorerAddress: `https://scan.botchain.ai/address/${receipt.contractAddress}`, next: "Verify Solidity source on the official explorer; save address and explorer URL in .env.local." };
+await mkdir("outputs", { recursive: true }); await writeFile(`outputs/bot-deployment-${Date.now()}.json`, JSON.stringify(record, null, 2), { flag: "wx" }); console.log(JSON.stringify(record, null, 2));

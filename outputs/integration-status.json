@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-10-07T04:14:07.940Z",
+  "flags": {
+    "OPENAI_API_KEY": false,
+    "OPENAI_MODEL": false,
+    "BOT_RECEIPT_ADDRESS": false,
+    "ERC8004_RPC_URL": false,
+    "ERC8004_IDENTITY_ADDRESS": false,
+    "ERC8004_CHAIN_ID": false,
+    "ERC8004_AGENT_ID": false
+  },
+  "network": {
+    "ethereum": {
+      "chainId": 1,
+      "expected": 1,
+      "matched": true
+    },
+    "bot": {
+      "available": false,
+      "expected": 677
+    },
+    "botCanonicalIdentity": {
+      "available": false
+    }
+  },
+  "limitations": [
+    "Configuration presence is not successful API inference.",
+    "No wallet, deployment, registration or signature was requested."
+  ]
+}

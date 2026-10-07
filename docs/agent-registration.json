@@ -1,0 +1,9 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Evidence Court",
+  "description": "Desktop-first Ethereum USDC investigation workspace: evidence-bound claims, user challenge, independent raw-log verification and transparent verdicts. Current service is local-only; no public agent endpoint is advertised.",
+  "services": [],
+  "active": false,
+  "x402Support": false,
+  "supportedTrust": []
+}

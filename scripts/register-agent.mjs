@@ -1,0 +1,40 @@
+// Default is prepare-only. Never infer authorization to mint a mainnet identity.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createPublicClient, createWalletClient, encodeFunctionData, http, isAddress, parseAbi, parseEventLogs } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+const abi = parseAbi(["function register(string agentURI) returns (uint256)", "function ownerOf(uint256 agentId) view returns (address)", "function tokenURI(uint256 agentId) view returns (string)", "function supportsInterface(bytes4 interfaceId) view returns (bool)", "event Registered(uint256 indexed agentId,string agentURI,address indexed owner)"]);
+const { ERC8004_RPC_URL: rpc, ERC8004_IDENTITY_ADDRESS: address, ERC8004_CHAIN_ID: chainText, ERC8004_OWNER_ADDRESS: owner } = process.env;
+const chainId = Number(chainText);
+if (!rpc || !address || !isAddress(address) || !Number.isSafeInteger(chainId) || chainId <= 0 || !owner || !isAddress(owner)) throw new Error("Set verified ERC8004_RPC_URL, ERC8004_IDENTITY_ADDRESS, ERC8004_CHAIN_ID and public ERC8004_OWNER_ADDRESS. Do not put a private key in .env.local.");
+const metadataPath = process.argv[2] || "docs/agent-registration.json";
+const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
+if (metadata.type !== "https://eips.ethereum.org/EIPS/eip-8004#registration-v1" || typeof metadata.name !== "string" || typeof metadata.description !== "string" || !Array.isArray(metadata.services) || typeof metadata.active !== "boolean") throw new Error("Invalid registration metadata.");
+if (metadata.services.some((service) => !service.endpoint || !/^https:\/\//.test(service.endpoint) || /localhost|127\.0\.0\.1/.test(service.endpoint))) throw new Error("Advertised services must have real publicly reachable HTTPS endpoints.");
+const uri = `data:application/json;base64,${Buffer.from(JSON.stringify(metadata)).toString("base64")}`;
+const client = createPublicClient({ transport: http(rpc) });
+if (await client.getChainId() !== chainId) throw new Error("Registry chain mismatch.");
+if (!await client.getCode({ address })) throw new Error("No deployed registry at that address.");
+if (!await client.readContract({ address, abi, functionName: "supportsInterface", args: ["0x80ac58cd"] })) throw new Error("Registry does not report ERC-721 support.");
+await client.simulateContract({ address, abi, functionName: "register", args: [uri], account: owner });
+const prepared = { mode: "prepared-not-broadcast", chainId, from: owner, to: address, data: encodeFunctionData({ abi, functionName: "register", args: [uri] }), value: "0x0", agentURI: uri, metadata, createdAt: new Date().toISOString() };
+await mkdir("outputs", { recursive: true });
+const stamp = Date.now();
+await writeFile(`outputs/registration-prepared-${stamp}.json`, JSON.stringify(prepared, null, 2), { flag: "wx" });
+if (process.env.CONFIRM_AGENT_REGISTRATION !== "I_AUTHORIZE_AGENT_REGISTRATION") { console.log(JSON.stringify({ status: prepared.mode, chainId, owner, registry: address, file: `outputs/registration-prepared-${stamp}.json`, next: "Review exact network, URI and calldata, then sign with your wallet. No transaction was sent." }, null, 2)); process.exit(0); }
+// Optional advanced path: ephemeral shell secret only, explicit per-action authorization.
+if (!process.env.REGISTRATION_PRIVATE_KEY) throw new Error("For CLI signing, an ephemeral REGISTRATION_PRIVATE_KEY is required. Prefer signing prepared calldata in your own wallet.");
+const account = privateKeyToAccount(process.env.REGISTRATION_PRIVATE_KEY);
+if (account.address.toLowerCase() !== owner.toLowerCase()) throw new Error("Signer does not match declared owner.");
+const wallet = createWalletClient({ account, transport: http(rpc) });
+const hash = await wallet.writeContract({ address, abi, functionName: "register", args: [uri], chain: null });
+console.log(JSON.stringify({ status: "submitted-not-confirmed", transactionHash: hash, chainId }));
+const receipt = await client.waitForTransactionReceipt({ hash });
+if (receipt.status !== "success") throw new Error("Registration reverted.");
+const events = parseEventLogs({ abi, logs: receipt.logs.filter((log) => log.address.toLowerCase() === address.toLowerCase()), eventName: "Registered" });
+const event = events.find(({ args }) => args.owner.toLowerCase() === owner.toLowerCase() && args.agentURI === uri);
+if (!event) throw new Error("Expected Registered event missing; do not assume registration completed.");
+const agentId = event.args.agentId;
+const [actualOwner, actualURI] = await Promise.all([client.readContract({ address, abi, functionName: "ownerOf", args: [agentId] }), client.readContract({ address, abi, functionName: "tokenURI", args: [agentId] })]);
+if (actualOwner.toLowerCase() !== owner.toLowerCase() || actualURI !== uri) throw new Error("Post-registration ownership/URI mismatch.");
+const confirmed = { status: "confirmed", chainId, registry: address, owner, agentId: agentId.toString(), transactionHash: hash, blockNumber: receipt.blockNumber.toString(), blockHash: receipt.blockHash, metadata, createdAt: new Date().toISOString() };
+await writeFile(`outputs/registration-confirmed-${stamp}.json`, JSON.stringify(confirmed, null, 2), { flag: "wx" }); console.log(JSON.stringify(confirmed, null, 2));

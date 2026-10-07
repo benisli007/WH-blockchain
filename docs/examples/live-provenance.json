@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2026-10-07T03:14:57.055Z",
+  "provider": "PublicNode Ethereum RPC",
+  "transactionHash": "0xce970e26c2df33ab787531d37d5e9123bf80b6c6b858441f289f670e2458efee",
+  "blockHash": "0xe47828743bc9a074692827af1da03451cc5dc71c9934318c541cc0c10196117f",
+  "actor": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "caseId": "31c54e31-eaa2-4ae7-b964-1cc4b5ff848f",
+  "evidenceHash": "0xe83ec41837d7a5eaf59b286ce0c678e05f4ea67242b049165435b768f314c873",
+  "verdict": "verified",
+  "note": "Historical captured RPC evidence. Importing this snapshot remains unauthenticated import mode. A large transfer is not itself evidence of an attack."
+}

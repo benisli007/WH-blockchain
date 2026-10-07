@@ -1,0 +1,13 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { investigate } from "../src/lib/engine";
+import { verify } from "../src/lib/verifier";
+import { saveCase, saveVerdict } from "../src/lib/store";
+const hash = process.argv[2];
+if (!hash) throw new Error("Pass a confirmed Ethereum transaction hash and optional actor address.");
+const record = await investigate({ mode: "live", query: hash, ...(process.argv[3] ? { actor: process.argv[3] } : {}) });
+const verdict = verify(record, "gross-outflow");
+await saveCase(record); await saveVerdict(verdict);
+await mkdir("docs/examples", { recursive: true });
+await writeFile("docs/examples/live-snapshot.json", JSON.stringify(record.snapshot, null, 2));
+await writeFile("docs/examples/live-provenance.json", JSON.stringify({ capturedAt: record.createdAt, provider: "PublicNode Ethereum RPC", transactionHash: record.query, blockHash: record.snapshot.receipt.blockHash, actor: record.actor, caseId: record.id, evidenceHash: record.evidenceHash, verdict: verdict.status, note: "Historical captured RPC evidence. Importing this snapshot remains unauthenticated import mode. A large transfer is not itself evidence of an attack." }, null, 2));
+console.log(JSON.stringify({ caseId: record.id, transaction: record.query, transfers: record.transfers.length, summary: record.summary, verdict: verdict.status, reproducedRaw: verdict.reproducedRaw }, null, 2));

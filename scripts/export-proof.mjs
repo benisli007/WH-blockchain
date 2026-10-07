@@ -1,0 +1,11 @@
+import { writeFile } from "node:fs/promises";
+const base = process.env.TEST_BASE_URL || "http://localhost:3001";
+const response = await fetch(base + "/api/cases", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "demo" }) });
+const records = (await response.text()).trim().split("\n").map(JSON.parse);
+const record = records.find((item) => item.type === "result")?.record;
+if (!record) throw new Error("Could not create a supported demonstration case.");
+const challenged = await fetch(`${base}/api/cases/${record.id}/challenge`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ claimId: "net-flow" }) });
+if (!challenged.ok) throw new Error("Challenge failed.");
+const verdict = await challenged.json();
+await writeFile("outputs/demo-proof.json", JSON.stringify({ case: record, verdict }, null, 2));
+console.log("Saved outputs/demo-proof.json for offline replay.");

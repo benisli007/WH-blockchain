@@ -1,0 +1,68 @@
+# Evidence Court 最终本地验收
+
+日期：2026-10-07 北京时间。验收对象：本地 USDC 调查 MVP，不是公网或主网部署。
+
+| 检查 | 结果 |
+| --- | --- |
+| 锁定依赖重装 npm ci | 通过 |
+| TypeScript strict 检查 | 通过 |
+| 计算/完整性/模型输出/历史证据测试 | 16 项通过，含DeepSeek适配器、1000组精度守恒与缺失trace input回归 |
+| Solidity 本地 EVM 实际签名交易 | 通过，EthereumJS VM；非仅编译 |
+| 合约覆盖/另一 signer/空值/事件 | 通过 |
+| ESLint | 通过 |
+| Next 生产构建 | 通过，最终构建无 tracing 警告 |
+| 生产服务 localhost:3001 | 已启动并实测 |
+| API 集成验收 | demo/live/import、三类判决、raw proof 哈希、历史、输入/origin、缺少模型配置均通过 |
+| 真实 Ethereum 证据重新抓取验证 | 通过，5 USDC logs，1,364,105.764897 USDC 总流出 |
+| 浏览器五段流程 | 通过 |
+| 浏览器 VERIFIED/CONTESTED/INSUFFICIENT | 通过，三条流程已录制 |
+| 原始日志展开与显示 | 通过；修复早期继承 grid 导致的标题挤压 |
+| 桌面 1440×1000 | 截图保存到 outputs |
+| 基本窄屏 | 修复 INSUFFICIENT 标题裁切；移动端非产品重点 |
+| 浏览器控制台 | 实测 0 errors/0 warnings |
+| 生产依赖 audit | 0 vulnerabilities |
+| 全依赖 audit | 5 high，均来自 Next ESLint → fast-glob → micromatch → braces 开发工具链；未强制降级框架 |
+| 真实 OpenAI 模型调用 | 未执行：无 API key/model；适配器、结构化输出、引用拒绝和缺少配置路径已测试 |
+| BOT RPC 连通性 | 官方参数已核实；一次 PowerShell 只读 eth_chainId 返回677，后续Node探测超时；不能标记主网已验收 |
+| BOT 主网部署/真实钱包签名 | 未执行 |
+| Foundry fuzz / Slither | 提供 Foundry 源码；本机未安装/执行这两套工具 |
+| ERC-8004 注册/feedback提交 | 编码/准备路径已实现；实际注册和签名未执行 |
+| 历史价格实际抓取 | 通过，receipt block-hash Chainlink USDC/USD=0.99990411，独立raw ABI复核 |
+| trace 实际抓取 | 通过，Geth callTracer 156 frames，独立遍历复核、revert继承与根一致性 |
+| 注册工具 | prepare-only 默认、chain/ERC721/模拟/Registered事件/ownerOf/tokenURI核查已实现；无实际mint |
+| 配置检查页 | /setup只显示存在标志，不显示key或RPC URL |
+| 历史证据浏览器操作 | 实际点击抓取，页面显示0.99990411 USD与156帧复核；截图outputs/historical-evidence.png |
+
+## 独立复核
+
+ETHSKILLS ship 建议的独立 reviewer 检查了计算、哈希、接口和合约。没有发现计算精度、证据承诺或不可覆盖设计上的阻塞问题。它指出的钱包 pending 缓存按账户分区问题已修复，取消调查 stream 的保护也已加入。
+
+本轮复核实际重放了历史价格与156帧。发现raw trace省略input时独立walker抛TypeError，已修复默认0x并加入SELFDESTRUCT和summary缺帧回归。其他新增注册、部署、配置路径未发现阻塞问题；未经签名与主网执行的流程不算外部验收。
+
+本次开发移除了旧的静态假数据模块，保留的 demo 来自实际解析的 synthetic raw logs。为了减少开发依赖隐患，移除 Ganache 并用 EthereumJS VM 替代；solc 锁定 0.8.36，并将其 tmp 依赖覆盖为已修复的 0.2.7。核心金额语义从“利润”收紧到“USDC 净流量”。
+
+## 交付证据
+
+- `outputs/demo.webm`：实际浏览器操作，展示三种判决；没有配音，正式比赛可按演示脚本录制讲解版。
+- `outputs/evidence-graph.png`：真实生成的 demo 转账关系图。
+- `outputs/verified.png`、`contested.png`、`insufficient.png`：生产构建下的判决截图。
+- `docs/examples/live-snapshot.json` 和 `live-provenance.json`：捕获的真实回执及来源。
+- `outputs/HANDOFF.md`：完整 AI 交接、实现/待配置/未部署事项与下一步。
+- `outputs/historical-enrichment.json`：真实case、oracle原始ABI字、完整callTracer、commitment、独立验证结果。
+- `outputs/integration-status.json`：脱敏配置标志与只读网络探测快照。
+
+## CROPS 摘要
+
+使用本地数据存储和可替换只读 RPC；无资产托管/授权/管理员/升级权；模型发送和钱包签名需显式用户动作；原始数据与 proof 可导出；provider真实性、BOT网络、未来公开托管仍是外部信任边界。尚未发布公共仓库或确定项目许可证。完整评估在 `docs/ARCHITECTURE.md`。
+
+## 2026-10-07 下午追加验收（本轮）
+
+| 检查 | 结果 |
+| --- | --- |
+| typecheck / lint / build / 18项TS测试 / 合约测试 / API smoke | 全部通过（含新增 http origin 测试） |
+| 发现并修复浏览器写操作误拒 | 已修复：Next 16 route handler 的 `request.url` 恒为绑定主机名（localhost），浏览器用 `127.0.0.1:3001` 访问时 Origin 与之不等，所有 POST 被 checkOrigin 误判为跨域。`src/lib/http.ts` 改为标准 Origin↔Host 头比对，保留 request.url 回退；新增 `tests/http.test.ts` 覆盖同源/跨域/非法 Origin |
+| 浏览器五段流程复验（127.0.0.1:3001，生产构建） | 通过：Demo case → 工具事件时间线 → Evidence Graph（4笔转账/3条Claim/证据绑定）→ Challenge（独立复核步骤展示）→ VERIFIED 判决（claimed/reproduced 426991 USDC、Exact、proof 哈希、demo 来源标记） |
+| /setup 配置页复验 | 通过：只显示配置存在标志，明确列出待用户完成的三件事 |
+| 截图 | outputs/final-verdict-2026-10-07.png |
+
+旧服务进程占用 3001 端口导致的旧版行为差异已通过停止该进程并重启当前构建解决。此修复为本地代码修复，未改变证据/承诺格式。

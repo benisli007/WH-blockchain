@@ -1,0 +1,283 @@
+{
+  "case": {
+    "version": "1",
+    "id": "68bbf061-9782-4f07-a0bf-27a828ae4fb3",
+    "createdAt": "2026-10-07T03:50:24.455Z",
+    "mode": "demo",
+    "chainId": 1,
+    "query": "0xdaa16839e27187de50c274c6a9235ac1b1921c1e83171bfc423a9e22fe4c8fbc",
+    "actor": "0x1111111111111111111111111111111111111111",
+    "snapshot": {
+      "transaction": {
+        "hash": "0xdaa16839e27187de50c274c6a9235ac1b1921c1e83171bfc423a9e22fe4c8fbc",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "input": "0x",
+        "blockHash": "0x17febe33571fe9abc6b1810de1af1522a998388cc14ff30a77e6e529760ef440"
+      },
+      "receipt": {
+        "transactionHash": "0xdaa16839e27187de50c274c6a9235ac1b1921c1e83171bfc423a9e22fe4c8fbc",
+        "blockHash": "0x17febe33571fe9abc6b1810de1af1522a998388cc14ff30a77e6e529760ef440",
+        "blockNumber": "0x1",
+        "status": "0x1",
+        "gasUsed": "0x5208",
+        "logs": [
+          {
+            "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000002222222222222222222222222222222222222222",
+              "0x0000000000000000000000001111111111111111111111111111111111111111"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000015d3ef798000",
+            "logIndex": "0x0"
+          },
+          {
+            "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000001111111111111111111111111111111111111111",
+              "0x0000000000000000000000003333333333333333333333333333333333333333"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000015d3ef798000",
+            "logIndex": "0x1"
+          },
+          {
+            "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000003333333333333333333333333333333333333333",
+              "0x0000000000000000000000001111111111111111111111111111111111111111"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000163d2c3cd3c0",
+            "logIndex": "0x2"
+          },
+          {
+            "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000001111111111111111111111111111111111111111",
+              "0x0000000000000000000000002222222222222222222222222222222222222222"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000015d9c1973a00",
+            "logIndex": "0x3"
+          }
+        ]
+      }
+    },
+    "evidenceHash": "0xd7598d48af5d2e3851313377f8b3d5b79925d7737371686bc958c38ad83e0bba",
+    "transfers": [
+      {
+        "id": "log-0",
+        "from": "0x2222222222222222222222222222222222222222",
+        "to": "0x1111111111111111111111111111111111111111",
+        "raw": "24000000000000",
+        "amount": "24000000",
+        "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "logIndex": "0x0"
+      },
+      {
+        "id": "log-1",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "raw": "24000000000000",
+        "amount": "24000000",
+        "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "logIndex": "0x1"
+      },
+      {
+        "id": "log-2",
+        "from": "0x3333333333333333333333333333333333333333",
+        "to": "0x1111111111111111111111111111111111111111",
+        "raw": "24451991000000",
+        "amount": "24451991",
+        "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "logIndex": "0x2"
+      },
+      {
+        "id": "log-3",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x2222222222222222222222222222222222222222",
+        "raw": "24025000000000",
+        "amount": "24025000",
+        "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "logIndex": "0x3"
+      }
+    ],
+    "claims": [
+      {
+        "id": "net-flow",
+        "title": "Actor net USDC flow",
+        "statement": "The selected actor's observed USDC net flow is 426991 USDC within this transaction.",
+        "kind": "calculation",
+        "method": "net-flow",
+        "actor": "0x1111111111111111111111111111111111111111",
+        "expectedRaw": "426991000000",
+        "confidence": null,
+        "evidenceIds": [
+          "log-0",
+          "log-1",
+          "log-2",
+          "log-3"
+        ],
+        "status": "unverified"
+      },
+      {
+        "id": "gross-outflow",
+        "title": "Actor gross USDC outflow",
+        "statement": "Observed outgoing USDC transfers total 48025000 USDC.",
+        "kind": "observation",
+        "method": "gross-outflow",
+        "actor": "0x1111111111111111111111111111111111111111",
+        "expectedRaw": "48025000000000",
+        "confidence": null,
+        "evidenceIds": [
+          "log-0",
+          "log-1",
+          "log-2",
+          "log-3"
+        ],
+        "status": "unverified"
+      },
+      {
+        "id": "flash-loan",
+        "title": "Flash-loan hypothesis",
+        "statement": "Borrow-and-repay shaped transfers may suggest a flash loan, but transfer logs alone cannot establish it.",
+        "kind": "hypothesis",
+        "method": "flash-loan",
+        "actor": "0x1111111111111111111111111111111111111111",
+        "confidence": null,
+        "evidenceIds": [
+          "log-0",
+          "log-1",
+          "log-2",
+          "log-3"
+        ],
+        "status": "insufficient"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "log-0",
+        "label": "USDC Transfer",
+        "value": "0x2222222222222222222222222222222222222222 → 0x1111111111111111111111111111111111111111: 24000000 USDC",
+        "source": "Synthetic raw receipt",
+        "logIndex": "0x0"
+      },
+      {
+        "id": "log-1",
+        "label": "USDC Transfer",
+        "value": "0x1111111111111111111111111111111111111111 → 0x3333333333333333333333333333333333333333: 24000000 USDC",
+        "source": "Synthetic raw receipt",
+        "logIndex": "0x1"
+      },
+      {
+        "id": "log-2",
+        "label": "USDC Transfer",
+        "value": "0x3333333333333333333333333333333333333333 → 0x1111111111111111111111111111111111111111: 24451991 USDC",
+        "source": "Synthetic raw receipt",
+        "logIndex": "0x2"
+      },
+      {
+        "id": "log-3",
+        "label": "USDC Transfer",
+        "value": "0x1111111111111111111111111111111111111111 → 0x2222222222222222222222222222222222222222: 24025000 USDC",
+        "source": "Synthetic raw receipt",
+        "logIndex": "0x3"
+      }
+    ],
+    "events": [
+      {
+        "agent": "Chain Agent",
+        "action": "Load evidence",
+        "detail": "Fetching and validating transaction and receipt",
+        "status": "running",
+        "timestamp": "2026-10-07T03:50:24.454Z"
+      },
+      {
+        "agent": "Chain Agent",
+        "action": "Load evidence",
+        "detail": "Block 1; 4 raw logs",
+        "status": "complete",
+        "timestamp": "2026-10-07T03:50:24.454Z"
+      },
+      {
+        "agent": "Trust Router",
+        "action": "Known-answer probe",
+        "detail": "Flow service passed a 6-decimal USDC reconciliation probe",
+        "status": "complete",
+        "timestamp": "2026-10-07T03:50:24.455Z"
+      },
+      {
+        "agent": "Flow Agent",
+        "action": "Reconstruct transfers",
+        "detail": "4 USDC edges; actor net 426991 USDC",
+        "status": "complete",
+        "timestamp": "2026-10-07T03:50:24.455Z"
+      },
+      {
+        "agent": "Contract Agent",
+        "action": "Identify addresses",
+        "detail": "3 addresses observed. Protocol identities are not inferred from address shape.",
+        "status": "limited",
+        "timestamp": "2026-10-07T03:50:24.455Z"
+      },
+      {
+        "agent": "Price Agent",
+        "action": "Check valuation coverage",
+        "detail": "No historical price feed is attached. USD value and multi-token profit remain unavailable.",
+        "status": "limited",
+        "timestamp": "2026-10-07T03:50:24.455Z"
+      },
+      {
+        "agent": "Claim Engine",
+        "action": "Bind evidence",
+        "detail": "3 structured claims created; flash-loan hypothesis requires call trace or protocol events",
+        "status": "complete",
+        "timestamp": "2026-10-07T03:50:24.455Z"
+      }
+    ],
+    "probe": {
+      "passed": true,
+      "detail": "Known-answer USDC parsing and reconciliation, not a guarantee of future provider accuracy"
+    },
+    "limitations": [
+      "Only Ethereum mainnet USDC Transfer events are analyzed.",
+      "Net token flow is not profit: native gas, other assets, historical cost and external transactions are excluded.",
+      "Flash loans and causal price manipulation need traces, verified ABIs and historical price evidence.",
+      "Demo/import evidence is not authenticated Ethereum data."
+    ],
+    "summary": "4 USDC transfers. Net flow 426991 USDC. Challenge each claim to reproduce its arithmetic."
+  },
+  "verdict": {
+    "id": "dea46cbe-2482-44ec-af57-f15e6ee2e800",
+    "caseId": "68bbf061-9782-4f07-a0bf-27a828ae4fb3",
+    "claimId": "net-flow",
+    "status": "verified",
+    "claimedRaw": "426991000000",
+    "reproducedRaw": "426991000000",
+    "deviationBps": "0",
+    "toleranceBps": 0,
+    "reason": "Independent raw-log reconstruction exactly matches the claim in USDC base units.",
+    "checks": [
+      "Raw snapshot validated",
+      "Evidence commitment matched",
+      "4 actor transfers independently decoded",
+      "Exact 6-decimal USDC arithmetic compared"
+    ],
+    "createdAt": "2026-10-07T03:50:24.471Z",
+    "evidenceHash": "0xd7598d48af5d2e3851313377f8b3d5b79925d7737371686bc958c38ad83e0bba",
+    "proofHash": "0x6679c0c4eebe29915a208734b3ee8d690f9c527a0f9921fa14f5ec839bad8dda",
+    "proof": {
+      "version": "1",
+      "caseId": "68bbf061-9782-4f07-a0bf-27a828ae4fb3",
+      "claimId": "net-flow",
+      "evidenceHash": "0xd7598d48af5d2e3851313377f8b3d5b79925d7737371686bc958c38ad83e0bba",
+      "claimHash": "0x8c7c2538e9a14f6f7a3d824ad6088bc9751b31af853ed3790d6fee1fe067ca24",
+      "status": "verified",
+      "verifier": "independent/raw-abi-words-v1",
+      "mode": "demo",
+      "timestamp": "2026-10-07T03:50:24.471Z"
+    }
+  }
+}

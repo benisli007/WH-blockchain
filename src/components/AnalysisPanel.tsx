@@ -1,0 +1,9 @@
+"use client";
+import { useRef, useState } from "react";
+import type { ModelAnalysis } from "@/lib/model";
+import { EnrichmentPanel } from "./EnrichmentPanel";
+export function AnalysisPanel({ caseId }: { caseId: string }) {
+  const [analysis, setAnalysis] = useState<ModelAnalysis | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(""); const lock = useRef(false);
+  async function generate() { if (lock.current) return; lock.current = true; setBusy(true); setError(""); try { const response = await fetch(`/api/cases/${caseId}/analysis`, { method: "POST" }); const body = await response.json(); if (!response.ok) throw new Error(body.error); setAnalysis(body); } catch (failure) { setError(failure instanceof Error ? failure.message : "Analysis failed."); } finally { lock.current = false; setBusy(false); } }
+  return <><EnrichmentPanel caseId={caseId} /><a href="/setup">Integration setup ↗</a><details className="limitations ai-panel"><summary>Optional AI hypotheses</summary><p>Generate observations with cited evidence. This sends up to 80 evidence items to the configured AI provider (DeepSeek or OpenAI) and may incur API charges. Model text remains unverified.</p><button className="outline-button" disabled={busy} onClick={generate}>{busy ? "ANALYZING…" : "GENERATE AI ANALYSIS"}</button>{error && <p role="alert" className="error-banner">{error}</p>}{analysis && <><p>{analysis.summary}</p>{analysis.observations.map((item, index) => <p key={`o-${index}`}>Observation: {item.statement}<br />Evidence: {item.evidenceIds.join(", ")}</p>)}{analysis.hypotheses.map((item, index) => <p key={`h-${index}`}>Hypothesis: {item.statement}<br />Evidence: {item.evidenceIds.join(", ")}<br />Missing: {item.missingEvidence}</p>)}<p>Uncertainty: {analysis.uncertainty}</p><small>{analysis.model} · {analysis.status}</small></>}</details></>;
+}

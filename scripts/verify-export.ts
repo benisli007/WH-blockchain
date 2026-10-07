@@ -1,0 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { digest } from "../src/lib/ethereum";
+import { verify } from "../src/lib/verifier";
+import type { CaseRecord, Verdict } from "../src/lib/domain";
+const filename = process.argv[2]; if (!filename) throw new Error("Pass an exported proof JSON file containing {case, verdict}.");
+const artifact = JSON.parse(await readFile(filename, "utf8")) as { case: CaseRecord; verdict: Verdict };
+const verdict = artifact.verdict;
+if (digest(verdict.proof) !== verdict.proofHash || verdict.caseId !== artifact.case.id || verdict.claimId !== verdict.proof.claimId || verdict.proof.status !== verdict.status) throw new Error("Proof integrity or identity mismatch.");
+const replay = verify(artifact.case, verdict.claimId);
+if (replay.status !== verdict.status || replay.reproducedRaw !== verdict.reproducedRaw || replay.evidenceHash !== verdict.evidenceHash || replay.proof.claimHash !== verdict.proof.claimHash) throw new Error("Independent reconstruction differs from exported verdict.");
+console.log(JSON.stringify({ status: replay.status, mode: artifact.case.mode, reproducedRaw: replay.reproducedRaw, proofHashMatches: true, disclosure: "Offline replay checks arithmetic and hash integrity, not chain authenticity." }, null, 2));
