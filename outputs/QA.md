@@ -78,3 +78,14 @@ ETHSKILLS ship 建议的独立 reviewer 检查了计算、哈希、接口和合�
 | 真实模型调用（浏览器 UI 层） | 通过：Evidence Graph 右栏展开 Optional AI hypotheses → GENERATE AI ANALYSIS → 页面渲染完整分析；截图 outputs/real-ai-analysis-2026-10-07.png |
 
 至此 Phase 3 的真实模型调用项完成。模型输出仍标记 unverified，不参与确定性判决。
+
+## 2026-10-07 晚：UI/UX 深度改版（React Bits 风格动效）
+
+| 检查 | 结果 |
+| --- | --- |
+| typecheck / lint / build | 通过；零新依赖（全部动效为自研 CSS + 小型 rAF/timeout 组件） |
+| 18项TS测试 + 合约测试 + API smoke | 通过。smoke 的模型分析断言更新为按实际响应分支（200=校验分析结构 / 400=校验缺失提示），兼容已配置与未配置 key 两种环境 |
+| 浏览器全流程视觉验收 | 通过：首页（极光背景/网格/噪点、渐变标题、DecodeText 解码动画、聚光卡片、发光胶囊选项卡）、调查页（进度条、时间线连接线、状态脉冲）、证据图谱（圆角发光转账卡、金色挑战按钮呼吸光）、验证页（旋转印章、扫描线）、判决页（入场模糊缩放动画、DecodeText 状态字、CountUp 金额滚动、光晕漂移） |
+| 功能回归 | 五段流程、证据绑定、三种判决、导出、AI 面板、/setup 均正常；无障碍与诚实标注文案未变 |
+| 截图 | outputs/ui-v2-home.png、outputs/ui-v2-verdict.png |
+| 新增 | src/components/fx.tsx（DecodeText/CountUp/Spotlight/Reveal/Aurora）；globals.css 全面重写；支持 prefers-reduced-motion |

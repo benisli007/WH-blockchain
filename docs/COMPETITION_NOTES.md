@@ -56,3 +56,7 @@ Update this file whenever external code, datasets, APIs, visual assets, or exist
 ## 2026-10-07 傍晚：真实 DeepSeek 调用验收
 
 用户提供了 DeepSeek API key，已写入本地 .env.local（未提交）。经官方 api.deepseek.com 实测，DEEPSEEK_MODEL=deepseek-flash 为有效模型名。真实调用在 API 层与浏览器 UI 层均验收通过：结构化输出通过 strict schema 与引用存在性校验，假设只作模式描述并列出缺失证据，未越权下判决。模型分析仍为 unverified-model-output。首次真实外部模型推理发生，产生少量 API 费用（用户知情，页面有提示）。
+
+## 2026-10-07 晚：UI/UX 深度改版
+
+用户要求参考 reactbits.dev 等风格深度优化视觉。零新依赖：新增 src/components/fx.tsx 自研动效组件（DecodeText 文字解码、CountUp 数字滚动、Spotlight 鼠标聚光卡片、Reveal 模糊入场、Aurora 极光背景），globals.css 全面重写为设计令牌体系（渐变标题、发光按钮、呼吸光、扫描线、时间线动画、自定义滚动条、prefers-reduced-motion 支持）。所有产品文案、诚实标注、证据引用格式保持不变；typecheck/lint/build/18项测试/API smoke 与浏览器五段流程全部复验通过。截图 outputs/ui-v2-home.png、ui-v2-verdict.png。

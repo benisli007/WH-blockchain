@@ -112,7 +112,8 @@ npm run dev -- --port 3001 --hostname 127.0.0.1   # 或 npm run build && npm run
 
 ### 已完成且经实际验收 ✅
 
-- **五段产品流程**：生产构建 + 真实浏览器点击全流程验收通过（2026-10-07 下午复验，截图 `outputs/final-verdict-2026-10-07.png`）。三种判决（verified/contested/insufficient）、三种数据模式（demo/live/import）、案件历史、JSON 导出、方法页、配置页全部可用。
+- **五段产品流程**：生产构建 + 真实浏览器点击全流程验收通过（2026-10-07 晚 UI 改版后复验，截图 `outputs/ui-v2-home.png`、`outputs/ui-v2-verdict.png`）。三种判决（verified/contested/insufficient）、三种数据模式（demo/live/import）、案件历史、JSON 导出、方法页、配置页全部可用。
+- **UI/UX 动效体系（2026-10-07 晚）**：`src/components/fx.tsx` 提供零依赖动效组件（DecodeText/CountUp/Spotlight/Reveal/Aurora），`globals.css` 重写为完整设计系统；支持 `prefers-reduced-motion`。产品文案与诚实标注未改动。
 - **确定性调查引擎**：真实主网交易抓取 → USDC Transfer 解析 → BigInt 净流量 → 证据绑定 Claim → 独立验证器判决 → Keccak 承诺 → 原子存储。真实样本：交易 `0xce970e26c2df33ab787531d37d5e9123bf80b6c6b858441f289f670e2458efee`、actor `0xbbbb...ffcb`，总流出/净流出 **1,364,105.764897 USDC**（原始基数 `1364105764897`），独立复核一致。
 - **历史证据增强**：同一笔交易的 Chainlink USDC/USD 历史价 **0.99990411 USD**（区块哈希读取）+ Geth callTracer **156 帧**，含独立复核、原始承诺与导出（`outputs/historical-enrichment.json`，`npm run capture:historical` 可重跑）。
 - **合约与凭证**：CaseReceipt.sol 编译 + EthereumJS VM 实际签名交易测试（不可重写、per-signer caseKey、事件核验）；钱包连接/切链/提交/确认 UI；服务端核验真实 attestation 事件。
